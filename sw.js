@@ -1,9 +1,14 @@
 const prefix='yabb-'+self.registration.scope+'-'
-const version=prefix+'yabb-b229fb2a638c'
+const version=prefix+'yabb-14a74b596ef8'
 const files=['./','./index.html','./manifest.webmanifest','./style.css','./main.js',
   ...['icon-192','icon_fullsize','barn','grass','skybg','plane_red','plane_blue','smoke','pilot','parachute','Bullet','explosion','Smoke and Fire'].map(x=>'./art/'+x+'.png'),
   ...['awake.mp3','Thrust Sequence.mp3','shot.ogg','hit_ground.ogg','hit_plane.ogg','explosion.ogg'].map(x=>'./audio/'+x)]
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(files))))
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  // Revalidate assets even when the previous Pages response is still fresh.
+  const cache=await caches.open(version)
+  await cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))
+  await self.skipWaiting()
+})()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const key of await caches.keys()) if(key.startsWith(prefix) && key!==version) await caches.delete(key)
   await self.clients.claim()
