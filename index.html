@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#14182b">
 <title>YABB · Воздушные дуэли</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,7 +39,7 @@
  <section id="lan" hidden><h2>Игра с другом</h2>
   <div id="lobby">
    <button id="create" class="primary">Создать комнату</button>
-   <form><input id="code" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6" placeholder="Код" aria-label="Код комнаты"><button>Войти</button></form>
+   <form><input id="code" inputmode="numeric" pattern="[0-9]{4}" required maxlength="4" placeholder="0000" aria-label="Код комнаты"><button>Войти</button></form>
    <div id="rooms"></div>
   </div>
   <div id="room" hidden>
