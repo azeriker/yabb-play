@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color:#fff3d4;background:#111429;font:16px Arial,sans-serif;--gold:#ffbf48;--navy:#171c35}
+body{margin:0;overflow:hidden;user-select:none;overscroll-behavior:none}
+svg{width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu{height:100dvh;display:flex;align-items:center;position:relative;isolation:isolate;
+background:linear-gradient(90deg,#181629 6%,#211d36 24%,#201d3566 47%,transparent 65%),linear-gradient(0deg,#18122aaa,transparent 28%),url(art/icon_fullsize.png) right center / max(76vw,100vh) auto no-repeat,#25203a;image-rendering:pixelated}
+#menu:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(transparent 0 3px,#13081809 3px 4px);pointer-events:none}
+section{width:min(35vw,62vh,490px);margin-left:9vw;text-align:center;max-height:97dvh;overflow:auto;scrollbar-width:thin;padding:12px 10px;font-size:min(1.55vw,2.7vh,21px)}
+#home{overflow:visible}
+.wings{display:flex;color:var(--gold);font-size:1.65em;align-items:center;justify-content:center;gap:.22em}
+.wings:after,.wings:before{content:'';width:1.87em;height:.56em;background:linear-gradient(var(--gold) 24%,transparent 24% 38%,var(--gold) 38% 62%,transparent 62% 76%,var(--gold) 76%);clip-path:polygon(0 0,100% 0,100% 100%,38% 100%)}
+.wings:after{transform:scaleX(-1)}
+h1{margin:.16em 0 .45em;line-height:0}
+h1 svg{width:94%;height:auto;fill:#fff1cf;stroke:none;transform:skewX(-10deg);filter:drop-shadow(0 .08em 0 #f7a640) drop-shadow(0 .12em 0 #b73526) drop-shadow(0 .13em 0 #100e20)}
+.sub,small{font:bold .73em monospace;letter-spacing:.13em;color:#ffdd97;margin-bottom:3.1em}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;background:#29304c;border:2px solid #676e89;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:.65em;font-weight:700;box-shadow:0 4px #0f1123;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.16);transform:translateY(-1px)}
+button:active,button.active{filter:brightness(.85);transform:translateY(2px)}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:#251c27;background:linear-gradient(#ffce60,#ffac34);border-color:#ffdc82;box-shadow:0 4px #a84c25,0 7px #141127}
+section button{width:89%;min-height:3.05em;margin:.78em auto;padding:.45em}
+section .link{border:0;box-shadow:none;background:none;width:auto;color:#f5e6d3;font-size:.81em;margin:1.25em auto 0}
+h2{font-size:1.5em;margin:.5em 0 1em;text-shadow:0 2px 6px #101327}
+p{font-size:.86em;line-height:1.5}
+#help p{text-align:left}
+#options button{flex-direction:column;gap:.15em}
+#options span{font-size:.7em;font-weight:400}
+form{display:flex;gap:.5em;width:89%;margin:auto}
+form button,form input{margin:0;width:50%}
+input{border-radius:8px;background:#14162a;color:white;border:2px solid #8188a2;text-align:center;min-width:0;user-select:text}
+#number{display:block;color:var(--gold);font:900 3em monospace;letter-spacing:.2em;user-select:text}
+#rooms button{font-size:.8em}
+#invite{user-select:all;overflow-wrap:anywhere}
+#tools{display:flex;position:absolute;right:max(2vw,env(safe-area-inset-right));top:max(2vw,env(safe-area-inset-top));gap:10px}
+#tools button,#exit{padding:.65em;background:#161830da;border:1px solid #ffe7c476;box-shadow:0 2px 0 #15152966}
+#arena{position:absolute;inset:0;margin:auto;width:min(100vw,177.778dvh);height:min(100dvh,56.25vw);touch-action:none}
+canvas{width:100%;height:100%;image-rendering:pixelated}
+#exit{position:absolute;left:2%;top:3%;font-size:clamp(12px,1.3vw,20px)}
+body.play #tools{z-index:3;top:2%;right:2%;font-size:clamp(11px,1.2vw,18px)}
+#pause{position:absolute;inset:22% 0 auto;background:#151729dd;text-align:center;padding:1em}
+#touch{display:none}
+#touch button{position:absolute;bottom:4%;border:2px solid #fff9;border-radius:50%;width:10%;aspect-ratio:1;background:#19253e99;touch-action:none;font-size:clamp(11px,2.7vw,36px);color:white;-webkit-touch-callout:none}
+#touch button.active{background:#ffb12d;color:#181827}
+#touch button:nth-child(1){left:2%}
+#touch button:nth-child(2){left:13%}
+#touch button:nth-child(3){right:25%;bottom:16%}
+#touch button:nth-child(4){right:14%;bottom:16%}
+#touch button:nth-child(5){right:2%;bottom:28%;font-size:1.7vw}
+#touch button:nth-child(6){right:1%;width:12%;font-size:1.8vw;background:#ae392cc9}
+@media(any-pointer:coarse){#touch{display:block}}
+@media(max-aspect-ratio:1/1){
+ #menu{background-position:center,center,center -10vw;background-size:auto,auto,100vw auto;align-items:flex-end;justify-content:center;background-image:linear-gradient(0deg,#17162b 18%,#19162dd9 43%,transparent 75%),none,url(art/icon_fullsize.png)}
+ section{margin:0 0 4vh;width:min(90vw,53vh);font-size:min(4vw,2.4vh);background:#17162be6;border-radius:16px}
+ #home{background:none}
+ #arena{height:100dvh;width:100vw}
+ canvas{position:absolute;top:21%;height:56.25vw}
+ #touch button{width:15%;bottom:7%}
+ #touch button:nth-child(2){left:20%}
+ #touch button:nth-child(3){right:20%;bottom:18%}
+ #touch button:nth-child(4){right:20%}
+ #touch button:nth-child(5){right:2%;bottom:18%;font-size:2.9vw}
+ #touch button:nth-child(6){right:2%;width:15%;font-size:2.9vw}
+}
+@media(min-aspect-ratio:1/1) and (max-height:540px){
+ section{font-size:3.5vh;width:42vw;margin-left:5vw}
+ .sub{margin-bottom:1.3em}
+ section .link{margin-top:.5em}
+ #tools{font-size:13px}
+}
+
+#installbar{position:absolute;bottom:2.5%;left:3%;display:flex;align-items:center;gap:12px;font-size:14px}
+#installbar small{font:12px Arial;letter-spacing:0;margin:0;text-shadow:0 1px 3px #111}
+#install{background:#14162aaa;border:1px solid #fff4;box-shadow:none;padding:.55em .9em}
+dialog{background:var(--navy);color:inherit;border:1px solid #ffcd7799;border-radius:12px;width:min(410px,90vw);padding:24px}
+dialog::backdrop{background:#0d0f1ebd}
+dialog button{padding:.5em 1em}
+@media(display-mode:standalone){#install{display:none}}
+@media(max-aspect-ratio:1/1),(max-height:540px){
+ #installbar{font-size:12px;bottom:1%;right:2%;left:auto}
+ #installbar small{position:fixed;left:2%;bottom:2%;font-size:11px}
+}
