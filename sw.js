@@ -1,5 +1,5 @@
 const prefix='yabb-'+self.registration.scope+'-'
-const version=prefix+'yabb-14a74b596ef8'
+const version=prefix+'yabb-42e44b7cc93f'
 const files=['./','./index.html','./manifest.webmanifest','./style.css','./main.js',
   ...['icon-192','icon_fullsize','barn','grass','skybg','plane_red','plane_blue','smoke','pilot','parachute','Bullet','explosion','Smoke and Fire'].map(x=>'./art/'+x+'.png'),
   ...['awake.mp3','Thrust Sequence.mp3','shot.ogg','hit_ground.ogg','hit_plane.ogg','explosion.ogg'].map(x=>'./audio/'+x)]

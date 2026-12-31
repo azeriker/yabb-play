@@ -21,11 +21,25 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 <symbol id="key" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 16h8"/></symbol>
 </svg>
+<div id="rotate" role="status">
+ <svg viewBox="0 0 120 108" aria-hidden="true">
+  <g stroke-width="4">
+   <rect x="13" y="12" width="38" height="72" rx="7" stroke="#93859b" stroke-dasharray="5 7"/>
+   <path d="M66 16a36 36 0 0 1 36 30m-13-9 13 10 9-14" stroke="var(--gold)"/>
+   <rect x="27" y="54" width="81" height="44" rx="7" fill="#211d36"/>
+   <path d="M99 72v8" stroke-width="3"/>
+  </g>
+  <use href="#plane" x="48" y="62" width="28" height="28" transform="rotate(58 62 76)" color="var(--gold)"/>
+ </svg>
+ <h2>Поверните экран</h2>
+ <p id="rotateHint">Для игры нужен горизонтальный режим.</p>
+ <p id="rotateMatch"></p>
+</div>
 <main id="menu">
  <div id="release">
   <button id="version" title="Проверить обновления" aria-label="Проверить обновления">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
-   <span id="buildId">v0.1.0+14a74b</span>
+   <span id="buildId">v0.1.1+42e44b</span>
   </button>
   <span id="updateStatus" role="status"></span>
  </div>
