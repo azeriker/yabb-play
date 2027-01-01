@@ -6,6 +6,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#14182b">
+<meta name="description" content="YABB — воздушные дуэли 1 на 1 в браузере. Играй с другом или против ботов без установки.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YABB · Воздушные дуэли / Air Duels">
+<meta property="og:description" content="Брось вызов другу. Бой до 10 очков без установки. Play 1v1 in your browser.">
+<meta property="og:image" content="https://azeriker.github.io/yabb-play/duel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YABB · 1v1 Air Duels">
+<meta name="twitter:card" content="summary_large_image">
 <title>YABB · Воздушные дуэли</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="art/icon-192.png">
@@ -39,8 +48,9 @@
  <div id="release">
   <button id="version" title="Проверить обновления" aria-label="Проверить обновления">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
-   <span id="buildId">v0.1.5+3a218e</span>
+   <span id="buildId">v0.2.0+4774d2</span>
   </button>
+  <button id="language">EN</button>
   <span id="updateStatus" role="status"></span>
  </div>
  <section id="home">
@@ -65,6 +75,8 @@
   </div>
   <div id="room" hidden>
    <small>Код комнаты</small><strong id="number"></strong>
+   <div id="qr"></div>
+   <button id="share">Поделиться</button>
    <p id="invite"></p>
    <button class="primary" id="start" hidden>Начать бой</button>
   </div>
@@ -75,6 +87,8 @@
   <p>↑ ↓ &nbsp; Тяга от 0 до 3<br>← → &nbsp; Вращение или бег<br>Пробел &nbsp; Огонь / парашют<br>J &nbsp; Прыжок из самолёта</p>
   <p>Для взлёта увеличьте тягу и поднимите нос. Синий — стрелкой влево, красный — вправо.</p>
   <p>Бой до 10 очков. Самолёт с пилотом стоит 2 очка. Спасите пилота в ангаре за 10 секунд, чтобы отдать только одно.</p>
+  <button id="privacy"></button>
+  <p>Считаем игроков и запуски по случайному коду в cookie на 90 дней. Отдельно измеряем FPS и паузы сети.</p>
   <button id="metrics" aria-pressed="false">Показывать FPS и паузы</button>
   <button class="link" data-go="home">← В меню</button>
  </section>
@@ -94,6 +108,7 @@
   <span data-key="4"></span><span data-key="8"></span>
   <span data-key="32"></span><span data-key="16"></span>
  </div>
+ <button id="again" class="primary" hidden></button>
  <div id="pause" hidden></div>
 </div>
 <script type="module" src="main.js"></script>

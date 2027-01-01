@@ -110,3 +110,18 @@ body.play #tools{right:max(2%,env(safe-area-inset-right));top:max(2%,env(safe-ar
   #rotate p{margin:0;max-width:30ch;color:#d4cbde;font-size:clamp(14px,4vw,18px)}
   #rotate #rotateMatch:not(:empty){margin-top:1.25em;color:var(--gold)}
 }
+
+#language{pointer-events:auto;font:bold 12px monospace;padding:8px 10px}
+#qr{width:min(35dvh,55%);margin:.4em auto;background:white;border-radius:6px;overflow:hidden}
+#qr svg{display:block;width:100%;height:auto;fill:#111429;stroke:none}
+#room #invite{font-size:.77em;margin:.4em 0}
+#room:has(#start:not([hidden])) #qr,#room:has(#start:not([hidden])) #share{display:none}
+#again{position:absolute;top:44%;left:50%;transform:translateX(-50%);padding:.75em 1.4em;font-size:clamp(14px,3.8dvh,22px)}
+#again:disabled{opacity:1}
+#help button:not(.link){font-size:.9em}
+
+@media(max-height:540px){
+ #lan:has(#room:not([hidden])) h2{display:none}
+ #lan:has(#room:not([hidden])) .link{margin:0 auto}
+ #lan:has(#room:not([hidden])) #status{margin:.45em 0}
+}
